@@ -1,62 +1,56 @@
 {
   "schema_version": 1,
+  "diagram_type": "architecture",
   "meta": {
-    "type": "architecture",
     "title": "Donate Stack Architecture",
-    "description": "Tauri desktop app + Cloudflare Workers web app for live-streaming donation tools",
-    "quality_profile": "showcase",
-    "layout": { "mode": "auto" },
     "output": "architecture.html",
+    "quality_profile": "showcase",
     "legend": {
-      "groups": [
-        { "id": "app", "label": "App (Tauri)", "color": "var(--c1)" },
-        { "id": "web", "label": "Web (CF Workers)", "color": "var(--c2)" },
-        { "id": "infra", "label": "Infrastructure", "color": "var(--c3)" },
-        { "id": "external", "label": "External Services", "color": "var(--c4)" }
-      ]
+      "mode": "auto"
     }
   },
+  "layout": { "mode": "auto" },
   "components": [
-    { "id": "tauri-fe", "type": "frontend", "label": "React 19 Frontend", "group": "app", "description": "Dashboard, Config, Overlays, Studio, ScreenShare, About tabs", "icon": "monitor" },
-    { "id": "tauri-be", "type": "backend", "label": "Bun HTTP Server", "group": "app", "description": "REST + SSE endpoints, runs as Tauri sidecar", "icon": "server" },
-    { "id": "tauri-rust", "type": "runtime", "label": "Tauri Rust Core", "group": "app", "description": "Window mgmt, system tray, native dialogs, file system", "icon": "cog" },
-    { "id": "overlays", "type": "static", "label": "Overlay Assets", "group": "app", "description": "4 built-in overlays served at /overlays/<id>/", "icon": "layout" },
-    { "id": "web-fe", "type": "frontend", "label": "Hono + Vite SSR", "group": "web", "description": "Pages: Home, Login, Dashboard, Config, Overlays, Controls", "icon": "monitor" },
-    { "id": "web-modules", "type": "service", "label": "Core Modules", "group": "web", "description": "TikTok, TTS, Donate, Auth, Config, Events, Filter, DB", "icon": "cube" },
-    { "id": "web-overlays", "type": "service", "label": "Web Overlays", "group": "web", "description": "Leaderboard, Music, Subathon, Alert, Countdown renderers", "icon": "layout" },
-    { "id": "web-controls", "type": "service", "label": "Control Panels", "group": "web", "description": "Overview, Music, Subathon, Alert, Leaderboard, Countdown", "icon": "sliders" },
-    { "id": "drizzle", "type": "database", "label": "Drizzle ORM", "group": "web", "description": "Type-safe Postgres access", "icon": "database" },
-    { "id": "postgres", "type": "database", "label": "PostgreSQL", "group": "infra", "description": "Users, sessions, donations, events, overlays, settings", "icon": "cylinder" },
-    { "id": "cf-workers", "type": "runtime", "label": "Cloudflare Workers", "group": "infra", "description": "Edge functions, KV, D1, secret bindings", "icon": "cloud" },
-    { "id": "tiktok-connector", "type": "external", "label": "TikTok Live Connector", "group": "external", "description": "Sends gift/chat/like/member events via webhook", "icon": "send" },
-    { "id": "spotify-api", "type": "external", "label": "Spotify Web API", "group": "external", "description": "OAuth, playback control, now-playing polling", "icon": "music" },
-    { "id": "msedge-tts", "type": "external", "label": "msedge-tts", "group": "external", "description": "Multi-voice TTS synthesis", "icon": "mic" },
-    { "id": "obs", "type": "external", "label": "OBS Studio", "group": "external", "description": "WHIP ingestion, browser source overlays", "icon": "camera" }
+    { "id": "tauri-fe", "type": "frontend", "label": "React 19 Frontend", "explanation": "Dashboard, Config, Overlays, Studio, ScreenShare, About tabs", "icon": "frontend" },
+    { "id": "tauri-be", "type": "backend", "label": "Bun HTTP Server", "explanation": "REST + SSE endpoints, runs as Tauri sidecar", "icon": "backend" },
+    { "id": "tauri-rust", "type": "backend", "label": "Tauri Rust Core", "explanation": "Window mgmt, system tray, native dialogs, file system", "icon": "backend" },
+    { "id": "overlays", "type": "external", "label": "Overlay Assets", "explanation": "4 built-in overlays served at /overlays/<id>/", "icon": "external" },
+    { "id": "web-fe", "type": "frontend", "label": "Hono + Vite SSR", "explanation": "Pages: Home, Login, Dashboard, Config, Overlays, Controls", "icon": "frontend" },
+    { "id": "web-modules", "type": "backend", "label": "Core Modules", "explanation": "TikTok, TTS, Donate, Auth, Config, Events, Filter, DB", "icon": "backend" },
+    { "id": "web-overlays", "type": "backend", "label": "Web Overlays", "explanation": "Leaderboard, Music, Subathon, Alert, Countdown renderers", "icon": "backend" },
+    { "id": "web-controls", "type": "backend", "label": "Control Panels", "explanation": "Overview, Music, Subathon, Alert, Leaderboard, Countdown", "icon": "backend" },
+    { "id": "drizzle", "type": "database", "label": "Drizzle ORM", "explanation": "Type-safe Postgres access", "icon": "database" },
+    { "id": "postgres", "type": "database", "label": "PostgreSQL", "explanation": "Users, sessions, donations, events, overlays, settings", "icon": "database" },
+    { "id": "cf-workers", "type": "cloud", "label": "Cloudflare Workers", "explanation": "Edge functions, KV, D1, secret bindings", "icon": "cloud" },
+    { "id": "tiktok-connector", "type": "external", "label": "TikTok Live Connector", "explanation": "Sends gift/chat/like/member events via webhook", "icon": "external" },
+    { "id": "spotify-api", "type": "external", "label": "Spotify Web API", "explanation": "OAuth, playback control, now-playing polling", "icon": "external" },
+    { "id": "msedge-tts", "type": "external", "label": "msedge-tts", "explanation": "Multi-voice TTS synthesis", "icon": "external" },
+    { "id": "obs", "type": "external", "label": "OBS Studio", "explanation": "WHIP ingestion, browser source overlays", "icon": "external" }
   ],
-  "relationships": [
-    { "from": "tauri-fe", "to": "tauri-be", "label": "REST + SSE", "kind": "sync" },
-    { "from": "tauri-be", "to": "tauri-rust", "label": "Tauri IPC", "kind": "sync" },
-    { "from": "tauri-be", "to": "overlays", "label": "Static file serving", "kind": "sync" },
-    { "from": "tauri-be", "to": "tiktok-connector", "label": "Webhook POST /api/tiktok/webhook", "kind": "async" },
-    { "from": "tauri-be", "to": "spotify-api", "label": "OAuth + REST (polling 10s)", "kind": "async" },
-    { "from": "tauri-be", "to": "msedge-tts", "label": "TTS synthesis", "kind": "async" },
-    { "from": "tauri-be", "to": "obs", "label": "WHIP / WebRTC", "kind": "async" },
-    { "from": "overlays", "to": "tauri-be", "label": "SSE /api/overlays/stream", "kind": "async" },
-    { "from": "obs", "to": "tauri-be", "label": "WHIP offer/answer/ICE", "kind": "async" },
-    { "from": "web-fe", "to": "web-modules", "label": "Hono routes", "kind": "sync" },
-    { "from": "web-modules", "to": "drizzle", "label": "Type-safe queries", "kind": "sync" },
-    { "from": "drizzle", "to": "postgres", "label": "Postgres wire protocol", "kind": "sync" },
-    { "from": "web-modules", "to": "spotify-api", "label": "OAuth + REST", "kind": "async" },
-    { "from": "web-modules", "to": "tiktok-connector", "label": "Webhook receive", "kind": "async" },
-    { "from": "web-modules", "to": "msedge-tts", "label": "TTS synthesis", "kind": "async" },
-    { "from": "web-fe", "to": "cf-workers", "label": "Deployed on", "kind": "contains" },
-    { "from": "web-overlays", "to": "web-modules", "label": "Data from modules", "kind": "sync" },
-    { "from": "web-controls", "to": "web-modules", "label": "Control actions", "kind": "sync" }
+  "connections": [
+    { "from": "tauri-fe", "to": "tauri-be", "label": "REST + SSE", "variant": "default" },
+    { "from": "tauri-be", "to": "tauri-rust", "label": "Tauri IPC", "variant": "default" },
+    { "from": "tauri-be", "to": "overlays", "label": "Static file serving", "variant": "default" },
+    { "from": "tauri-be", "to": "tiktok-connector", "label": "Webhook POST /api/tiktok/webhook", "variant": "default" },
+    { "from": "tauri-be", "to": "spotify-api", "label": "OAuth + REST (polling 10s)", "variant": "default" },
+    { "from": "tauri-be", "to": "msedge-tts", "label": "TTS synthesis", "variant": "default" },
+    { "from": "tauri-be", "to": "obs", "label": "WHIP / WebRTC", "variant": "default" },
+    { "from": "overlays", "to": "tauri-be", "label": "SSE /api/overlays/stream", "variant": "default" },
+    { "from": "obs", "to": "tauri-be", "label": "WHIP offer/answer/ICE", "variant": "default" },
+    { "from": "web-fe", "to": "web-modules", "label": "Hono routes", "variant": "default" },
+    { "from": "web-modules", "to": "drizzle", "label": "Type-safe queries", "variant": "default" },
+    { "from": "drizzle", "to": "postgres", "label": "Postgres wire protocol", "variant": "default" },
+    { "from": "web-modules", "to": "spotify-api", "label": "OAuth + REST", "variant": "default" },
+    { "from": "web-modules", "to": "tiktok-connector", "label": "Webhook receive", "variant": "default" },
+    { "from": "web-modules", "to": "msedge-tts", "label": "TTS synthesis", "variant": "default" },
+    { "from": "web-fe", "to": "cf-workers", "label": "Deployed on", "variant": "default" },
+    { "from": "web-overlays", "to": "web-modules", "label": "Data from modules", "variant": "default" },
+    { "from": "web-controls", "to": "web-modules", "label": "Control actions", "variant": "default" }
   ],
   "boundaries": [
-    { "id": "app-boundary", "type": "process", "label": "Tauri App Process", "components": ["tauri-fe", "tauri-be", "tauri-rust", "overlays"], "group": "app" },
-    { "id": "web-boundary", "type": "process", "label": "CF Workers Runtime", "components": ["web-fe", "web-modules", "web-overlays", "web-controls", "drizzle"], "group": "web" },
-    { "id": "infra-boundary", "type": "network", "label": "Cloud Infrastructure", "components": ["cf-workers", "postgres"], "group": "infra" },
-    { "id": "external-boundary", "type": "external", "label": "Third-Party Services", "components": ["tiktok-connector", "spotify-api", "msedge-tts", "obs"], "group": "external" }
+    { "kind": "region", "label": "Tauri App Process", "wraps": ["tauri-fe", "tauri-be", "tauri-rust", "overlays"] },
+    { "kind": "region", "label": "CF Workers Runtime", "wraps": ["web-fe", "web-modules", "web-overlays", "web-controls", "drizzle"] },
+    { "kind": "region", "label": "Cloud Infrastructure", "wraps": ["cf-workers", "postgres"] },
+    { "kind": "security-group", "label": "Third-Party Services", "wraps": ["tiktok-connector", "spotify-api", "msedge-tts", "obs"] }
   ]
 }
